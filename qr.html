@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>QR — превью на телефоне</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0F0F0F;
+    font-family: 'Segoe UI', sans-serif;
+    color: #F0EDE6;
+  }
+  .card {
+    text-align: center;
+    padding: 48px;
+    border: 1px solid #2A2A2A;
+    border-radius: 12px;
+    background: #161616;
+  }
+  .label {
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #F5E642;
+    margin-bottom: 24px;
+    display: block;
+    text-transform: uppercase;
+  }
+  #qrcode {
+    display: inline-block;
+    padding: 16px;
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 24px;
+  }
+  .url {
+    font-family: monospace;
+    font-size: 14px;
+    color: #F5E642;
+    margin-bottom: 8px;
+  }
+  .hint {
+    font-size: 13px;
+    color: #666660;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">// сканируй телефоном</span>
+  <div id="qrcode"></div>
+  <p class="url" id="urlText"></p>
+  <p class="hint">Телефон должен быть в той же Wi-Fi сети</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+  const url = 'http://192.168.0.183:8080/';
+  document.getElementById('urlText').textContent = url;
+  QRCode.toCanvas(document.createElement('canvas'), url, {
+    width: 220,
+    margin: 0,
+    color: { dark: '#000', light: '#fff' }
+  }, (err, canvas) => {
+    if (!err) document.getElementById('qrcode').appendChild(canvas);
+  });
+</script>
+</body>
+</html>
